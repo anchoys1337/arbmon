@@ -1,0 +1,65 @@
+# config/config.yaml: non-secret settings. Secrets live in .env (see .env.example).
+exchanges:
+  # withdraw_processing_min: rough estimates, used only for the ETA; refine them from what you observe.
+  - {id: binance, withdraw_processing_min: 3}
+  - {id: mexc, withdraw_processing_min: 15}
+  - {id: gate, withdraw_processing_min: 10}
+  - {id: bybit, withdraw_processing_min: 5}
+  - {id: okx, withdraw_processing_min: 3}
+  - {id: bitget, withdraw_processing_min: 5}
+  - {id: kucoin, withdraw_processing_min: 10}
+  - {id: htx, withdraw_processing_min: 10}
+
+chains:
+  # default_confirmations is used only when the exchange does not report its own value.
+  - {id: ethereum, block_time_s: 12, default_confirmations: 12}
+  - {id: bsc, block_time_s: 0.75, default_confirmations: 15}
+  - {id: solana, block_time_s: 0.4, default_confirmations: 32}
+  - {id: arbitrum, block_time_s: 0.25, default_confirmations: 20}
+  - {id: base, block_time_s: 2, default_confirmations: 12}
+  - {id: polygon, block_time_s: 2, default_confirmations: 128}
+  - {id: optimism, block_time_s: 2, default_confirmations: 12}
+  - {id: avalanche, block_time_s: 2, default_confirmations: 12}
+
+thresholds:
+  screen_gross_pct: 5.0   # the gross price gap must be strictly above 5%
+  min_net_pct: 3.0
+  min_net_usd: 15
+  max_size_usd: 10000
+  vol_k: 2.0
+  vol_default_sigma_1m_pct: 1.0
+  cex_min_volume_24h_usd: 10000
+  max_age_cex_ticker_s: 15
+  max_age_wallet_status_s: 300
+  anomaly_net_pct: 100
+  watch_min_gross_pct: 10
+  flap_confirm_polls: 2
+  mass_flip_pct: 20
+  mass_flip_min_keys: 50
+  unreliable_flag_pct: 98
+  negative_cache_s: 300
+  negative_cache_rearm_pp: 2
+  realert_delta_pp: 5
+  cooldown_s: 900
+  chronic_hours: 6
+  active_reverify_s: 30
+  telegram_max_msg_per_min: 18
+  digest_every_h: 6
+  heartbeat_every_min: 30
+  source_silent_alert_s: 120
+
+poll:
+  tickers_s: 5
+  wallet_s: 30
+  markets_min: 30
+  screener_s: 2
+  verifier_workers: 4
+  labeler_s: 30
+
+recording:
+  enabled: true
+  tickers_every_s: 300
+  retention_days: 7
+
+network_alias_overrides: {}
+unit_overrides: {}

@@ -1,0 +1,59 @@
+[project]
+name = "arbmon"
+version = "0.1.0"
+description = "CEX arbitrage alert monitor"
+readme = "README.md"
+requires-python = ">=3.13,<3.15"
+dependencies = [
+    "aiogram==3.31.0",
+    "aiosqlite==0.22.1",
+    "ccxt==4.5.84",
+    "pydantic>=2.13,<3",
+    "pydantic-settings==2.15.0",
+    "pyyaml==6.0.3",
+    "structlog==26.1.0",
+]
+
+[project.scripts]
+arbmon = "arbmon.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.14,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.168,<7",
+    "mypy>=2.3,<3",
+    "pytest>=9.1,<10",
+    "pytest-asyncio==1.4.0",
+    "ruff>=0.16,<0.17",
+    "types-pyyaml>=6.0.12.20260906",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "RUF"]
+# E501: long lines are left to `ruff format`; RUF001-003: Telegram texts are in Russian
+# (Cyrillic letters that look like Latin ones would be wrongly flagged as confusables)
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_return_any = false
+mypy_path = "src"
+files = ["src/arbmon"]
+
+[[tool.mypy.overrides]]
+module = ["ccxt.*", "yaml.*"]
+ignore_missing_imports = true

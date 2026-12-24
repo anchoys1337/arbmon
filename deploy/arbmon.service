@@ -1,0 +1,52 @@
+[Unit]
+Description=arbmon - CEX arbitrage alert monitor
+Wants=network-online.target time-sync.target
+After=network-online.target time-sync.target
+# State is restored from SQLite after a restart, but a crash loop is stopped after 10 attempts in 10 minutes.
+StartLimitIntervalSec=600
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=arbmon
+Group=arbmon
+WorkingDirectory=/opt/arbmon
+# pydantic-settings reads .env from WorkingDirectory (chmod 600, owner arbmon).
+ExecStart=/opt/arbmon/.venv/bin/arbmon run --config config/config.yaml
+Environment=PYTHONDONTWRITEBYTECODE=1
+Restart=always
+RestartSec=10
+# exit code 2 means an API key is not read-only: a restart fixes nothing, and every attempt would send
+# the admin the same message (up to 10 times, see StartLimitBurst)
+RestartPreventExitStatus=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/arbmon/data
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+# Low-risk extra restrictions for an asyncio client. MemoryDenyWriteExecute is left out because it
+# conflicts with cffi. SystemCallFilter and MemoryMax are left out on purpose: a seccomp kill or an
+# out-of-memory kill on the VPS would silently stop the alerts.
+UMask=0077
+CapabilityBoundingSet=
+ProtectKernelModules=true
+ProtectKernelLogs=true
+RestrictNamespaces=true
+RestrictRealtime=true
+SystemCallArchitectures=native
+PrivateDevices=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+# AF_UNIX is for NSS (systemd-resolved, nscd), AF_NETLINK is for glibc getaddrinfo with AI_ADDRCONFIG:
+# without them the exchange and Telegram API hostnames would stop resolving
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+# a memory dump of the process would contain the API keys and the bot token
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

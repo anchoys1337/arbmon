@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.env*
+!.env.example
+data/
+*.sqlite3
+*.sqlite3-*
+# Real exchange captures stay local: even scrubbed, they reveal how the exchange account is set up.
+tests/fixtures/cex/real/
+# hypothesis writes its example database to the repository root on every test run
+.hypothesis/
+# Real flip recordings stay on the machine that captured them: balances are scrubbed, but they are tied to an account.
+tests/fixtures/replay/
