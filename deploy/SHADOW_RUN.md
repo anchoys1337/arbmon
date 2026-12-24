@@ -91,7 +91,7 @@ Write down the start time. Go through all of `deploy/SECURITY_CHECKLIST.md` once
 ## 4. Every day (3 times per run)
 - `/status`: tickers ≤ 10 s, wallets ≤ 60 s for every exchange that has keys.
 - `/digest`: which gate rejects the most; whether there is any `⚠️ ... нет данных` (no data).
-- `journalctl -u arbmon --since "-24h" | grep -c '"level": "error"'`: look into every kind of error.
+- `journalctl -u arbmon --since "-24h" | grep -cE '"level": "error"| ERROR '`: look into every kind of error.
 - SQLite backup, keep the last 7 (`.backup` is safe while the service is running):
 
   ```bash
